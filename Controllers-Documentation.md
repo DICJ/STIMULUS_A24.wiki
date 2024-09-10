@@ -2,18 +2,18 @@
 
 [Voir la vidéos sur les services](https://youtu.be/q3hQmQmli2Y)
 
-In a Blazor WebAssembly Core Hosted application, controllers play a crucial role in handling HTTP requests and providing endpoints for `client-side Services` Blazor components to interact with the `server-side Services`. This documentation will guide you through creating and working with controllers in your application.
+Dans une application hébergée Core Blazor WebAssembly Core, les contrôleurs jouent un rôle crucial dans la gestion des demandes HTTP et la fourniture de points de terminaison `services côté client` Composants du blazor pour interagir avec le `services côté serveur`. Cette documentation vous guidera dans la création et le travail avec des contrôleurs dans votre application.
 
-## 1. Controller Basics
+## 1. Bases du contrôleur
 
-Controllers in a Blazor WebAssembly Core Hosted application are similar to ASP.NET Core controllers. They handle incoming HTTP requests, perform necessary operations, and return responses. In this architecture, the Blazor WebAssembly app resides on the client-side, while the server-side hosts the API controllers.
+Les contrôleurs d'une application hébergée de base WebAssembly Blazor sont similaires aux contrôleurs de noyau ASP.NET.Ils gèrent les demandes HTTP entrantes, effectuent les opérations nécessaires et retournent les réponses.Dans cette architecture, l'application Blazor WebAssembly réside sur le côté client, tandis que le côté serveur héberge les contrôleurs API.
 
-## 2. Creating a Controller
+## 2. Création d'un contrôleur
 
-To create a controller in your Blazor WebAssembly Core Hosted project, follow these steps:
+Pour créer un contrôleur dans votre projet hébergé Blazor WebAssembly Core, suivez ces étapes:
 
-* In the server-side project, create a new folder (Controllers) to organize your controllers.
-* Inside the Controllers folder, add a new class. Here's an example of a simple controller:
+* Dans le projet côté serveur, créez un nouveau dossier (contrôleurs) pour organiser vos contrôleurs.
+* À l'intérieur du dossier des contrôleurs, ajoutez une nouvelle classe.Voici un exemple de contrôleur simple:
 
 ```csharp
 using Microsoft.AspNetCore.Mvc;
@@ -29,28 +29,28 @@ public class SampleController : ControllerBase
     }
 }
 ```
-* The [Route("api/[controller]")] attribute defines the base route for the controller. In this case, it would be accessed at /api/sample.
+* L'attribut [Route ("" API / [Controller] ")] définit l'itinéraire de base pour le contrôleur.Dans ce cas, il serait accessible à / API / échantillon.
 
-## 3. Routing and Endpoints
+## 3. Routage et points de terminaison
 
-* Blazor WebAssembly Core Hosted applications use routing to map URLs to controller actions. You can configure routes using attributes like [HttpGet], [HttpPost], etc. For example:
+* Blazor WebAssembly Core Hosted Applications Utilisez le routage pour cartographier les URL vers les actions du contrôleur.Vous pouvez configurer des itinéraires à l'aide d'attributs comme [httpget], [httppost], etc. par exemple:
 
 ```csharp
 [HttpGet("example/{id}")]
 public IActionResult ExampleAction(int id)
 {
-    // Controller action logic here
+    // Logique d'action du contrôleur ici
 }
 
 ```
 
-* This action can be accessed at /api/sample/example/42, where 42 is the value of the id parameter.
+* Cette action est accessible sur / api / échantillon / exemple / 42, où 42 est la valeur du paramètre ID.
 
-## 4. Controller Actions
+## 4. Actions du contrôleur
 
-Controller actions are methods inside a controller class. They perform specific operations and return results to the client.
+Les actions du contrôleur sont des méthodes à l'intérieur d'une classe de contrôleur.Ils effectuent des opérations spécifiques et renvoient les résultats au client.
 
-Here's an example of an action that returns an APIResponse:
+Voici un exemple d'une action qui renvoie une réponse:
 
 ```csharp
  [HttpGet("Fetch/{id}")]
@@ -60,17 +60,15 @@ Here's an example of an action that returns an APIResponse:
      return StatusCode(response.StatusCode, response);
  }
 ```
+- `[httpget (" fetch / {id} ")]`: Il s'agit d'un attribut spécifiant que cette action est pour gérer les demandes de GET HTTP.Il définit également un itinéraire pour l'action.Dans ce cas, il est configuré pour répondre aux demandes au format `/ fetch / {id}`, où `{id}` est un paramètre qui peut être passé dans l'URL.
 
-- `[HttpGet("Fetch/{id}")]`: This is an attribute specifying that this action is for handling HTTP GET requests. It also defines a route for the action. In this case, it's configured to respond to requests in the format `/Fetch/{id}`, where `{id}` is a parameter that can be passed in the URL.
+- `Tâche asynchrone publique <IActionResult> GetDevis (int id)`: Il s'agit de la signature de la méthode pour l'action.Il s'agit d'une méthode publique nommée «Getdevis» qui prend un paramètre entier `id».La méthode renvoie une `tâche <IActionResult> ', indiquant qu'il s'agit d'une méthode asynchrone et renverra un objet qui représente une réponse HTTP.
 
-- `public async Task<IActionResult> GetDevis(int id)`: This is the method signature for the action. It's a public method named `GetDevis` that takes an integer parameter `id`. The method returns a `Task<IActionResult>`, indicating that it's an asynchronous method and will return an object that represents an HTTP response.
+- `Var Response = Await DevisService.getDevis (ID);`: Dans cette ligne, il appelle une méthode asynchrone nommée `GetDevis» sur l'objet `DevisService».Cette méthode est attendue, ce qui signifie qu'elle s'exécute de manière asynchrone, ce qui fait probablement une opération à distance ou longue pour récupérer des données liées à «ID» fournie.
 
-- `var response = await devisService.GetDevis(id);`: In this line, it's calling an async method named `GetDevis` on the `devisService` object. This method is awaited, meaning it's running asynchronously, likely making some remote or time-consuming operation to fetch data related to the provided `id`.
+- `return statuscode (Response.Staturcode, Response);`: Cette ligne construit une réponse HTTP.Il renvoie une réponse avec un code d'état basé sur `Response.statuscode`, qui est probablement déterminé par le résultat de l'appel` DevisService.getDevis ».L'objet de réponse est renvoyé comme le contenu de la réponse.
 
-- `return StatusCode(response.StatusCode, response);`: This line constructs an HTTP response. It returns a response with a status code based on `response.StatusCode`, which is likely determined by the result of the `devisService.GetDevis` call. The response object is returned as the content of the response.
-
-In summary, this controller action is designed to handle HTTP GET requests to a URL with the format `/Fetch/{id}.` It invokes an asynchronous service method (`devisService.GetDevis`) to obtain some data based on the `id` provided in the URL, and then it constructs an HTTP response with the appropriate status code and the fetched data in the response body. This response is what the client receives when making a GET request to this endpoint.
-
+En résumé, cette action de contrôleur est conçue pour gérer les demandes de GET HTTP à une URL avec le format `/ fetch / {id}." Il invoque une méthode de service asynchrone (`DevisService.getDevis`)«Fourni dans l'URL, puis il construit une réponse HTTP avec le code d'état approprié et les données récupérées dans le corps de réponse.Cette réponse est ce que le client reçoit lors de la demande de GET à ce point de terminaison.
 ## 5. Conclusion
 
-With these basics, you can create and work with controllers in a Blazor WebAssembly Core Hosted application. Controllers serve as the bridge between your client-side Blazor app and the server-side API, enabling communication and data exchange.
+Avec ces bases, vous pouvez créer et travailler avec des contrôleurs dans une application hébergée Blazor WebAssembly Core.Les contrôleurs servent de pont entre votre application Blazor côté client et l'API côté serveur, permettant la communication et l'échange de données.

@@ -1,12 +1,11 @@
-## Overview
+## Aperçu
 [Voir la vidéos sur les services](https://youtu.be/q3hQmQmli2Y)
 
-The Client-Side Service in a Blazor WebAssembly Core Hosted application is responsible for handling CRUD (Create, Read, Update, Delete) operations for various data entities. This documentation provides an example implementation of a generic interface and a specific service for managing Devis.
+Le service côté client dans une application hébergée Blazor WebAssembly Core est responsable de la gestion des opérations CRUD (créer, lire, mettre à jour, supprimer) pour diverses entités de données.Cette documentation fournit un exemple de mise en œuvre d'une interface générique et d'un service spécifique pour gérer Devis.
 
-### Generic Interface
+### Interface générique
 
-The generic interface, `IModelService<T>`, defines a set of common operations that any data entity service must implement. It provides a contract for performing actions such as creating, reading, updating, and deleting data entities.
-
+L'interface générique, `ImodelService <T>`, définit un ensemble d'opérations communes que tout service d'entité de données doit implémenter.Il fournit un contrat pour effectuer des actions telles que la création, la lecture, la mise à jour et la suppression des entités de données.
 ```csharp
 using GDPC.Shared.Models.DTOs;
 using GDPC.Shared.Models.Entities;
@@ -29,10 +28,9 @@ namespace GDPC.Client.Services
     }
 }
 ```
-### Example Service: DevisService
+### Exemple de service: DevisService
 
-The `DevisService` class is a concrete implementation of the generic service interface for managing Devis entities. It uses HTTP requests to interact with the API endpoints (Controllers) for Devis.
-
+La classe «DevisService» est une implémentation concrète de l'interface de service générique pour gérer les entités Devis.Il utilise des demandes HTTP pour interagir avec les points de terminaison API (contrôleurs) pour Devis.
 ```csharp
 using GDPC.Shared.Models.DTOs;
 using GDPC.Shared.Models.Entities;
@@ -88,11 +86,11 @@ namespace GDPC.Client.Services.DevisService
 }
 ```
 
-## How to Use DevisService
+## Comment utiliser DevisService
 
-To use the `DevisService` for managing Devis entities in your Blazor application, follow these steps:
+Pour utiliser le «DevisService» pour gérer les entités Devis dans votre application Blazor, suivez ces étapes:
 
-* **Dependency Injection**: Register the `DevisService` in your application's dependency injection container. You can do this in your `Program.cs` file.
+* **Injection de dépendance**:Enregistrez le `DevisService` dans le conteneur d'injection de dépendance de votre application.Vous pouvez le faire dans votre fichier `programme.cs`.
 
 ```csharp
 using GDPC.Client;
@@ -134,9 +132,9 @@ builder.Services.AddScoped<IModelService<Utilisateur>, UtilisateurService>();
 
 ***
 
-* **Inject the Service**: In your Blazor components or pages, inject the `DevisService` via constructor injection.
+* **Injecter le service**: Dans vos composants ou pages de blazor, injectez le `DevisService` via l'injection de constructeur.
 
-* **Invoke Service Methods**: You can use the service methods to interact with Devis entities. For example:
+* **Invoquez des méthodes de service**: Vous pouvez utiliser les méthodes de service pour interagir avec les entités Devis.Par exemple:
 
 ```csharp
 @using GDPC.Client.Services;

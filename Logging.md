@@ -61,12 +61,12 @@ Indique le niveau minimum de logging de l'application, les messages d'importance
 Override indique des conditions qui ont priorité sur le niveau par défaut, dans le cadre du développement, il est conseillé de garder les overrides au même niveau que le niveau par défaut. Toutefois, lors de la publication d'une itération, garder le niveau des overrides plus élevé est conseillé.
 
 Liste des niveaux de logging selon la documentation de Serilog:
-1. Verbose - tracing information and debugging minutiae; generally only switched on in unusual situations
-2. Debug - internal control flow and diagnostic state dumps to facilitate pinpointing of recognised problems
-3. Information - events of interest or that have relevance to outside observers; the default enabled minimum logging level
-4. Warning - indicators of possible issues or service/functionality degradation
-5. Error - indicating a failure within the application or connected system
-6. Fatal - critical errors causing complete failure of the application
+1. Verbose - traçage des informations et débogage des minuties;Généralement uniquement allumé dans des situations inhabituelles
+2. Débogage - Débit de contrôle interne et décharges d'état diagnostiques pour faciliter l'entraînement des problèmes reconnus
+3. Informations - événements d'intérêt ou qui ont une pertinence pour les observateurs extérieurs;le niveau de journalisation minimum activé par défaut
+4. AVERTISSEMENT - Indicateurs des problèmes possibles ou de la dégradation des services / fonctionnalités
+5. Erreur - indiquant une panne dans l'application ou le système connecté
+6. Fatal - Erreurs critiques provoquant une défaillance complète de l'application
 
 ```json
 "WriteTo": [

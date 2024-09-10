@@ -1,27 +1,24 @@
-# Server-Side Services in Blazor WebAssembly Core Hosted Applications
+# Services côté serveur dans Blazor WebAssembly Core Hosted Applications
 
-In a Blazor WebAssembly Core Hosted application, you have the ability to use server-side services to perform various tasks and interact with the server. This provides a convenient way to separate client-side and server-side logic, making your application more organized and maintainable.
+Dans une application hébergée Blazor WebAssembly Core, vous avez la possibilité d'utiliser des services côté serveur pour effectuer diverses tâches et interagir avec le serveur.Cela fournit un moyen pratique de séparer la logique côté client et côté serveur, ce qui rend votre application plus organisée et maintenable.
 
-## What Are Server-Side Services?
+## Que sont les services côté serveur?
 
-Server-side services are classes or components that run on the server and can be accessed from the Blazor WebAssembly client. These services are typically used for tasks such as data retrieval, authentication, authorization, and business logic. They help offload server-related operations and provide a clean API for the client-side application to interact with the server.
+Les services côté serveur sont des classes ou des composants qui s'exécutent sur le serveur et sont accessibles à partir du client Blazor WebAssembly.Ces services sont généralement utilisés pour des tâches telles que la récupération des données, l'authentification, l'autorisation et la logique métier.Ils aident à décharger les opérations liées au serveur et fournissent une API propre à l'application côté client pour interagir avec le serveur.
+## Avantages des services côté serveur
 
-## Benefits of Server-Side Services
+- **Séparation des préoccupations:** Les services côté serveur aident à maintenir une séparation claire entre le côté serveur et la logique côté client, ce qui rend votre base de code plus organisée et maintenable.
 
-- **Separation of Concerns:** Server-side services help maintain a clear separation between server-side and client-side logic, making your codebase more organized and maintainable.
+- **Réutilisabilité:** Vous pouvez réutiliser le même service dans plusieurs composants, en évitant la duplication de code et en garantissant la cohérence.
 
-- **Reusability:** You can reuse the same service in multiple components, avoiding code duplication and ensuring consistency.
+- **Testabilité:** Les services côté serveur peuvent être facilement testés unitaires, vous permettant d'assurer la fiabilité de votre logique côté serveur.
 
-- **Testability:** Server-side services can be easily unit tested, allowing you to ensure the reliability of your server-side logic.
-
-- **Security:** By encapsulating server-side logic within services, you can control and secure access to sensitive operations.
-
+- **Sécurité:** En encapsulant la logique côté serveur dans les services, vous pouvez contrôler et sécuriser l'accès aux opérations sensibles.
 ## Exemple
 
 ### **Interface: `IDevisService`**
 
-The `IDevisService` interface defines the contract for handling Devis-related operations. It includes methods for creating, retrieving, updating, and deleting Devis items. Each method returns an `APIResponse`containing the result and status code.
-
+L'interface `idevisservice` définit le contrat de gestion des opérations liées à Devis.Il comprend des méthodes de création, de récupération, de mise à jour et de suppression des éléments Devis.Chaque méthode renvoie un «apirsonse» contenant le résultat et le code d'état.
 ```csharp
 using GDPC.Shared.Models.DTOs;
 using GDPC.Shared.Models.Entities;
@@ -41,8 +38,7 @@ namespace GDPC.Server.Services.DevisService
 
 ### **Services: `DevisService`**
 
-The `DevisService` class implements the `IDevisService` interface. It provides the actual implementation for creating, retrieving, updating, and deleting Devis records using the `GDPCContext`.
-
+La classe `DevisService` implémente l'interface `idevisservice`.Il fournit l'implémentation réelle pour la création, la récupération, la mise à jour et la suppression des enregistrements Devis à l'aide du `GDPCContext`.
 ```csharp
 using GDPC.Server.Data;
 using GDPC.Shared.Models.DTOs;
@@ -71,37 +67,37 @@ namespace GDPC.Server.Services.DevisService
 
 ```
 ### **Methods**
-`CreateDevis`
-> Creates a new `Devis` record and returns an `APIResponse` containing the created `Devis` or an error message.
+`CreatedEvish`
+> Crée un nouveau `Devis` enregistrer et renvoie un `APIResponse` contenant le créé `Devis` ou un message d'erreur.
 ```csharp
 Task<APIResponse<Devis>> CreateDevis(Devis devis)
 ```
 
 `GetDevis`
-> Retrieves a `Devis` record by its `id` and returns an `APIResponse` containing the `Devis` or an error message.
+> Récupère un`Devis`Enregistrement par son `id`et renvoie un `APIResponse` contenant le`Devis`ou un message d'erreur.
 ```csharp
 Task<APIResponse<Devis>> GetDevis(int id)
 ```
 
 `GetAllDevis`
->Retrieves all `Devis` records and returns an `APIResponse` containing a list of `Devis` or an error message.
+>Récupère tout`Devis`enregistre et renvoie un `APIResponse` contenant une liste de `Devis` ou un message d'erreur.
 ```csharp
 Task<APIResponse<IEnumerable<Devis>> GetAllDevis()
 ```
 
 `UpdateDevis`
-> Updates an existing `Devis` record with the given `id` and returns an `APIResponse` containing the updated `Devis` or an error message.
+> Met à jour un existant `Devis` Enregistrer avec le donné `id` et renvoie un`APIResponse` contenant la mise à jour `Devis` ou un message d'erreur.
 ```csharp
 Task<APIResponse<Devis>> UpdateDevis(int id, Devis devis)
 ```
 
 `DeleteDevis`
-> Deletes a `Devis` record by its `id` and returns an `APIResponse` indicating success or failure.
+> Supprime un`Devis` Enregistrement par son`id` et renvoie un`APIResponse` indiquant le succès ou l'échec.
 ```csharp
 Task<APIResponse<bool>> DeleteDevis(int id)
 ```
 ### **Usage**
-You can use the DevisService and its interface IDevisService to interact with the Devis entities in your Blazor WebAssembly Core Hosted application.
+Vous pouvez utiliser le DevisService et son interface iDevisService pour interagir avec les entités Devis dans votre application hébergée Blazor WebAssembly Core.
 
 **Program : `Program.cs`**
 ```csharp
@@ -127,12 +123,11 @@ var app = builder.Build();
 
 ## Conclusion
 
-Server-side services in a Blazor WebAssembly Core Hosted application are essential for handling server-related tasks and maintaining a clean architecture. By creating and using these services, you can improve the organization and efficiency of your application.
+Les services côté serveur dans une application hébergée de base WebAssembly Blazor sont essentiels pour gérer les tâches liées au serveur et maintenir une architecture propre.En créant et en utilisant ces services, vous pouvez améliorer l'organisation et l'efficacité de votre application.
 
-Remember to configure your services carefully, implement proper authorization, and make the most of the separation of concerns they provide.
+N'oubliez pas de configurer soigneusement vos services, de mettre en œuvre une autorisation appropriée et de tirer le meilleur parti de la séparation des préoccupations qu'ils fournissent.
 
-For more information and examples, refer to the official [Blazor documentation](https://docs.microsoft.com/en-us/aspnet/core/blazor).
+Pour plus d'informations et d'exemples, reportez-vous à la [documentation Blazor] officielle (https://docs.microsoft.com/en-us/aspnet/core/blazor).
 
-Feel free to customize this documentation to suit your specific needs, and don't forget to replace "MyServerService" and "GetData" with the actual names of your service and methods.
-
+N'hésitez pas à personnaliser cette documentation en fonction de vos besoins spécifiques, et n'oubliez pas de remplacer "MyServerService" et "GetData" par les noms réels de votre service et de vos méthodes.
 
