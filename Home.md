@@ -1,2 +1,2 @@
-# Bienvenue dans le wiki stimulus_v2!
+# Bienvenue dans le wiki stimulus_v3!
 Nous avons mis ici le résultat de chaque recherche que nous faisons.Ce wiki est destiné à garder une trace de toutes les recherches que nous avons faites, mais aussi aux développeurs qui auront lieu après nous.Surtout parce que nous ne serons pas là pour expliquer tout ce que nous avons fait.
